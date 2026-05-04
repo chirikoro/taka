@@ -1,0 +1,28 @@
+[package]
+name = "taka-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "Taka UI runtime: declare your UI once in Rust, render natively on Android, iOS, and desktop."
+
+[lib]
+name = "taka_ui"
+crate-type = ["lib"]
+
+[features]
+# Desktop development & CI: portable software renderer, no GPU libs required.
+default = ["desktop"]
+desktop = ["slint/backend-winit", "slint/renderer-software"]
+# Selected by the Android shell; drives the NativeActivity event loop.
+android = ["slint/backend-android-activity-06", "slint/renderer-skia"]
+# Selected by the iOS shell.
+ios = ["slint/renderer-skia"]
+
+[dependencies]
+taka-core = { workspace = true }
+slint = { workspace = true }
+
+[build-dependencies]
+slint-build = { workspace = true }

@@ -1,0 +1,45 @@
+import { Button, LineEdit, VerticalBox } from "std-widgets.slint";
+
+export component AppWindow inherits Window {
+    title: "Taka";
+    preferred-width: 360px;
+    preferred-height: 640px;
+
+    in-out property <string> name: "world";
+    in-out property <string> message: "Press the button to greet.";
+    callback request-greeting(string);
+    callback request-async-message();
+
+    VerticalBox {
+        alignment: start;
+        spacing: 12px;
+        padding: 16px;
+
+        Text {
+            text: "Taka — Rust × Kotlin/Swift";
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        LineEdit {
+            placeholder-text: "your name";
+            text: root.name;
+            edited(t) => { root.name = t; }
+        }
+
+        Button {
+            text: "Greet";
+            clicked => { root.request-greeting(root.name); }
+        }
+
+        Button {
+            text: "Fetch async message";
+            clicked => { root.request-async-message(); }
+        }
+
+        Text {
+            text: root.message;
+            wrap: word-wrap;
+        }
+    }
+}

@@ -1,0 +1,32 @@
+[package]
+name = "taka-hello"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lib]
+name = "taka_hello"
+# `cdylib` so the Android NativeActivity and iOS app shell can load the same
+# binary; `rlib` so the desktop bin below can link against it.
+crate-type = ["cdylib", "rlib", "staticlib"]
+
+[[bin]]
+name = "taka-hello"
+path = "src/main.rs"
+
+[features]
+default = ["taka-ui/desktop"]
+android = ["taka-ui/android"]
+ios = ["taka-ui/ios"]
+
+[dependencies]
+taka-core = { workspace = true }
+taka-ui = { workspace = true, default-features = false }
+slint = { workspace = true }
+
+[target.'cfg(target_os = "android")'.dependencies]
+log = "0.4"
+android_logger = "0.14"

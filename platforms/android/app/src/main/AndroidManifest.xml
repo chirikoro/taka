@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:label="Taka"
+        android:hasCode="true"
+        android:allowBackup="true">
+
+        <!--
+          Slint's android-activity backend is the entry point. We piggy-back on
+          GameActivity so the Rust .so receives lifecycle events directly.
+          The Kotlin TakaApplication below registers PlatformServicesImpl with
+          the Rust core during process start.
+        -->
+        <activity
+            android:name="android.app.NativeActivity"
+            android:exported="true"
+            android:configChanges="orientation|keyboardHidden|screenSize">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="taka_hello" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

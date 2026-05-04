@@ -1,0 +1,33 @@
+[package]
+name = "taka-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "Taka cross-platform framework core: business logic, async runtime, and native bridge."
+
+[lib]
+# `cdylib` is required for Android (.so) and iOS staticlib is exposed via the
+# separate `staticlib` crate type. Both are emitted so a single `cargo build`
+# produces what each platform consumes.
+crate-type = ["cdylib", "staticlib", "rlib"]
+name = "taka_core"
+
+[features]
+default = []
+# Enable to build a small standalone binary (`uniffi-bindgen`) used by the
+# Android/iOS build scripts to emit Kotlin/Swift bindings.
+bindgen = ["uniffi/cli"]
+
+[dependencies]
+uniffi = { workspace = true }
+tokio = { workspace = true }
+async-trait = { workspace = true }
+thiserror = { workspace = true }
+once_cell = { workspace = true }
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bin/uniffi_bindgen.rs"
+required-features = ["bindgen"]
